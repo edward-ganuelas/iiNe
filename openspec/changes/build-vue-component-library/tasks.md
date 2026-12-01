@@ -5,7 +5,7 @@
 - [x] 1.1 Standardize the button, heading, list, and paragraph APIs, attribute/class forwarding, semantics, and reactive styles; verify with focused component tests for native behavior and prop changes.
 - [x] 1.2 Update the input to support accessible labeling, native form attributes, disabled behavior, and `v-model`; verify user edits and external model changes with component tests.
 - [x] 1.3 Configure Tailwind output for static component utilities without a global host reset; verify representative component styles and that unrelated host elements are not reset.
-- [x] 1.4 Update baseline Storybook stories and API/migration examples for changed props, slots, events, and imports; verify each example renders and accurately reflects its component.
+- [x] 1.4 Update baseline Storybook stories and API examples for props, slots, events, and imports; verify each example renders and accurately reflects its component.
 
 ## 2. Forms and content components
 
@@ -23,7 +23,7 @@
 ## 4. Package and consumer documentation
 
 - [x] 4.1 Export every public component with consistent names and exact import casing; align Vite ESM/CommonJS output, package metadata, Vue peer dependency, and stylesheet export, then verify the build and packed archive contents.
-- [x] 4.2 Update README installation, stylesheet and component imports, supported Vue version, and before/after migration examples for all baseline components; verify examples against the resulting public API.
+- [x] 4.2 Update README installation, stylesheet and component imports, and supported Vue version; verify examples against the resulting public API.
 - [x] 4.3 Remove or isolate generated sample stories and ensure the Storybook catalog covers every public component; verify the production Storybook build.
 
 ## 5. Integration verification

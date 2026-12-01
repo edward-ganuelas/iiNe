@@ -59,36 +59,7 @@ Run `npm run storybook` for component API references, examples, and accessibilit
 - `IiRadio` requires a `value` and emits that value when selected; radios with the same `name` form a group.
 - `IiSelect` uses the selected option's value; a multiple select uses an array or set. Options are supplied in the default slot.
 
-Use native `id`, `name`, and `disabled` attributes, and associate each control with a label or an accessible name.
-
-## Migrating baseline components
-
-These APIs contain breaking changes. Use native `class`, attributes, and events instead of the old `classes`, `dataTestId`, and custom event props.
-
-```js
-// Before: only IiButton and iiInput were exported by the package entry.
-import { IiButton, iiInput } from 'iine'
-// After: use consistently capitalized named exports.
-import { IiButton, IiInput, IiHeaders, IiList, IiParagraph } from 'iine'
-```
-
-```vue
-<!-- Before -->
-<IiButton label="Save" aria-label="Save changes" :classes="['custom']" @on-click="save" />
-<iiInput input-type="email" aria-labelledby-id="email-label" @on-change="handleChange" />
-<IiHeaders heading-type="2" :classes="['custom']">Title</IiHeaders>
-<IiList list-type="ul" :hide-list-style="false" :classes="['custom']"><li>Item</li></IiList>
-<IiParagraph :classes="['custom']">Text</IiParagraph>
-
-<!-- After -->
-<IiButton class="custom" aria-label="Save changes" @click="save">Save</IiButton>
-<IiInput v-model="email" type="email" aria-labelledby="email-label" />
-<IiHeaders heading-type="2" class="custom">Title</IiHeaders>
-<IiList list-type="ul" :hide-list-style="false" class="custom"><li>Item</li></IiList>
-<IiParagraph class="custom">Text</IiParagraph>
-```
-
-`IiInput` emits `update:modelValue` with a string as the user types. Use the `id` and `name` attributes directly for forms. Native `data-test-id` attributes replace `dataTestId`. Each component accepts normal HTML attributes on its relevant element.
+Use native `id`, `name`, and `disabled` attributes, and associate each control with a label or an accessible name. Components accept normal HTML attributes and classes on their relevant elements.
 
 ## Development
 

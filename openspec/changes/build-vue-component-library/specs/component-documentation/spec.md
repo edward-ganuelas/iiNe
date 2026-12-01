@@ -20,9 +20,9 @@ Storybook SHALL include examples for relevant variants, states, and interactions
 - **WHEN** a consumer changes an example's supported controls or interacts with it
 - **THEN** the example reflects the changed state or interaction
 
-### Requirement: Getting started and migration
-The documentation SHALL explain package installation, component and stylesheet imports, and migration from the current baseline component APIs.
+### Requirement: Getting started
+The documentation SHALL explain package installation and component and stylesheet imports.
 
-#### Scenario: Migrate existing usage
-- **WHEN** an existing consumer reads the migration guidance
-- **THEN** they can identify the changed imports, props, events, and replacement usage for each affected baseline component
+#### Scenario: Install and use the library
+- **WHEN** a consumer reads the getting-started guidance
+- **THEN** they can identify how to install the package and import components and styles

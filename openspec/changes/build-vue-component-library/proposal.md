@@ -8,7 +8,7 @@ The existing Vue components are a useful starting point, but inconsistent APIs, 
 
 - Improve the existing button, heading, input, list, and paragraph components into a consistent Tailwind-styled public API.
 - Add checkbox, radio button, select, textarea, alert, badge, card, modal dialog, tooltip, and tabs components with appropriate interaction and accessibility behavior.
-- **BREAKING**: Standardize existing component props, events, slots, and exports where needed; document migration from the current APIs.
+- Standardize existing component props, events, slots, and exports where needed.
 - Deliver a consumable Vue 3 package with complete component exports and built styles, without requiring consumers to configure Tailwind.
 - Expand the existing Storybook into Tailwind-styled component documentation with interactive examples and usage guidance.
 - Add focused tests and package-consumption checks; document setup and usage. Publishing to a registry is out of scope.
@@ -28,5 +28,5 @@ None.
 ## Impact
 
 - Affects `src/components`, component tests, Storybook stories and configuration, Tailwind styles, and project documentation.
-- Changes the library entry point, package metadata, and Vite library build; consumers must update breaking imports and component APIs.
+- Changes the library entry point, package metadata, and Vite library build.
 - Vue remains the consumer-facing framework; Tailwind remains a build-time styling tool. Dependency and build adjustments may be needed for packaging and validation.

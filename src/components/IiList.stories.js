@@ -1,61 +1,23 @@
-import IiList from './iiList.vue'
+import IiList from './IiList.vue'
 
 export default {
-    title: 'IiList',
+    title: 'Components/List',
     component: IiList,
-    tags: ['autodocs']
-}
-
-export const Default = {
-    args: {
-        listType: 'ul',
-        hideListStyle: false
+    tags: ['autodocs'],
+    parameters: {
+        docs: {
+            description: {
+                component: 'Renders an ordered or unordered list. Supply list items in the default slot; set hideListStyle to false to display markers.'
+            }
+        }
     },
-    render: (args) => ({
+    render: args => ({
         components: { IiList },
-        setup() {
-            return { args }
-        },
-        template: `
-            <IiList v-bind="args">
-                <li>List Item 1</l1>
-            </IIList>
-        `
+        setup: () => ({ args }),
+        template: '<IiList v-bind="args"><li>First item</li><li>Second item</li></IiList>'
     })
 }
 
-export const OrderedList = {
-    args: {
-        listType: 'ol',
-        hideListStyle: false
-    },
-    render: (args) => ({
-        components: { IiList },
-        setup() {
-            return { args }
-        },
-        template: `
-            <IiList v-bind="args">
-                <li>List Item 1</l1>
-            </IIList>
-        `
-    })
-}
-
-export const UnorderedListHidden = {
-    args: {
-        listType: 'ul',
-        hideListStyle: true
-    },
-    render: (args) => ({
-        components: { IiList },
-        setup() {
-            return { args }
-        },
-        template: `
-            <IiList v-bind="args">
-                <li>List Item 1</l1>
-            </IIList>
-        `
-    })
-}
+export const Unordered = { args: { listType: 'ul', hideListStyle: false } }
+export const Ordered = { args: { listType: 'ol', hideListStyle: false } }
+export const HiddenMarkers = { args: { listType: 'ul', hideListStyle: true } }

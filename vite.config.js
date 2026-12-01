@@ -2,7 +2,6 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import { resolve } from 'path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -10,15 +9,17 @@ export default defineConfig({
     vue(),
   ],
   build: {
+    emptyOutDir: false,
     lib: {
-      entry: resolve(__dirname, 'bundle.js'),
+      entry: fileURLToPath(new URL('./bundle.js', import.meta.url)),
       name: 'iiNe',
-      filename: 'iiNee'
+      formats: ['es', 'umd'],
+      fileName: format => format === 'es' ? 'iine.js' : 'iine.umd.cjs'
     },
     rollupOptions: {
       external: ['vue'],
       output: {
-        vue: 'Vue'
+        globals: { vue: 'Vue' }
       }
     }
   },

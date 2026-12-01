@@ -1,9 +1,17 @@
 import '@/assets/style.css'
 
-import IiButton from '@/components/IiButton.vue'
-import iiInput from '@/components/iiInput.vue'
-
-export {
-    IiButton,
-    iiInput
-}
+export { default as IiAlert } from '@/components/IiAlert.vue'
+export { default as IiBadge } from '@/components/IiBadge.vue'
+export { default as IiButton } from '@/components/IiButton.vue'
+export { default as IiCard } from '@/components/IiCard.vue'
+export { default as IiCheckbox } from '@/components/IiCheckbox.vue'
+export { default as IiDialog } from '@/components/IiDialog.vue'
+export { default as IiHeaders } from '@/components/IiHeaders.vue'
+export { default as IiInput } from '@/components/IiInput.vue'
+export { default as IiList } from '@/components/IiList.vue'
+export { default as IiParagraph } from '@/components/IiParagraph.vue'
+export { default as IiRadio } from '@/components/IiRadio.vue'
+export { default as IiSelect } from '@/components/IiSelect.vue'
+export { default as IiTabs } from '@/components/IiTabs.vue'
+export { default as IiTextarea } from '@/components/IiTextarea.vue'
+export { default as IiTooltip } from '@/components/IiTooltip.vue'

@@ -39,7 +39,7 @@ The package SHALL export a Vue plugin named `IiNe` that accepts an optional `the
 - **THEN** it renders with default styling
 
 ### Requirement: Runtime theme updates
-The package SHALL export `setIiNeTheme`, which merges a partial semantic token object into the current document-wide iiNe theme. Valid updates SHALL take effect without rebuilding styles or remounting components.
+The package SHALL export `setTheme`, which merges a partial semantic token object into the current document-wide iiNe theme. Valid updates SHALL take effect without rebuilding styles or remounting components.
 
 #### Scenario: Merge successive updates
 - **WHEN** a consumer updates one token after setting another
@@ -48,6 +48,21 @@ The package SHALL export `setIiNeTheme`, which merges a partial semantic token o
 #### Scenario: Shared document scope
 - **WHEN** multiple Vue applications render iiNe components in the same document
 - **THEN** they and teleported iiNe components use the same current theme
+
+### Requirement: Baseline theme factory
+The package SHALL export `createTheme()`, which returns a complete, independent copy of the documented baseline theme without changing the current document theme. The returned object SHALL be usable with the plugin and `setTheme`.
+
+#### Scenario: Customize an independent baseline
+- **WHEN** a consumer modifies a token in a theme returned by `createTheme()`
+- **THEN** other returned themes, the library defaults, and the current document theme remain unchanged until the consumer explicitly applies the object
+
+#### Scenario: Create a theme without a document
+- **WHEN** a consumer calls `createTheme()` without a browser document
+- **THEN** it returns the baseline theme without attempting to apply it or retaining request-specific state
+
+#### Scenario: Apply an unchanged baseline
+- **WHEN** a consumer applies an unmodified result of `createTheme()`
+- **THEN** components retain the same appearance as with no theme overrides
 
 ### Requirement: Invalid theme entries
 Plugin installation and runtime updates SHALL warn about unknown groups, unknown keys, and invalid values, ignore those entries, and apply valid entries from the same object.

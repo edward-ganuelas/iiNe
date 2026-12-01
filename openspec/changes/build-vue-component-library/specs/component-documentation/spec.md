@@ -28,8 +28,12 @@ The documentation SHALL explain package installation and component and styleshee
 - **THEN** they can identify how to install the package and import components and styles
 
 ### Requirement: Theme documentation
-The documentation SHALL describe plugin installation, the runtime update API, each supported semantic token and its default and affected styles, document-wide scope, merge behavior, and warnings for invalid entries. It SHALL distinguish these tokens from an arbitrary Tailwind configuration.
+The documentation SHALL describe the baseline theme factory, plugin installation, the runtime update API, each supported semantic token and its default and affected styles, document-wide scope, merge behavior, and warnings for invalid entries. It SHALL distinguish these tokens from an arbitrary Tailwind configuration.
 
 #### Scenario: Customize and update a theme
-- **WHEN** a consumer follows the documented plugin and runtime update examples
-- **THEN** they can apply supported overrides without configuring Tailwind or globally registering components
+- **WHEN** a consumer follows the documented factory, plugin, and runtime update examples
+- **THEN** they can customize and apply supported overrides without configuring Tailwind or globally registering components
+
+#### Scenario: Applying a complete baseline
+- **WHEN** a consumer reads the factory and update guidance
+- **THEN** they can tell that passing a complete factory result to `setTheme` replaces the current values for all returned tokens

@@ -1,5 +1,5 @@
 <template>
-    <p class="mb-1 text-base font-normal">
+    <p class="iine-theme iine-paragraph mb-1 text-base font-normal">
         <slot />
     </p>
 </template>

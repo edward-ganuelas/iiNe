@@ -21,7 +21,7 @@ const sizes = {
 </script>
 
 <template>
-    <component :is="heading" :class="['font-bold', sizes[headingType]]">
+    <component :is="heading" :class="['iine-theme', 'iine-heading', 'font-bold', sizes[headingType]]">
         <slot />
     </component>
 </template>

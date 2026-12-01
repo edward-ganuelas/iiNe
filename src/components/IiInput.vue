@@ -19,7 +19,7 @@ function updateValue(event) {
     <input
         type="text"
         :value="modelValue"
-        class="rounded border border-solid border-black p-1 disabled:cursor-not-allowed disabled:opacity-50"
+        class="iine-theme iine-input iine-control rounded border border-solid border-black p-1 disabled:cursor-not-allowed disabled:opacity-50"
         @input="updateValue"
     >
 </template>

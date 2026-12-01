@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
             :aria-label="label"
             aria-modal="true"
             tabindex="-1"
-            class="rounded border border-solid border-neutral-300 bg-white p-6 shadow-lg backdrop:bg-black/50"
+            class="iine-theme iine-dialog rounded border border-solid border-neutral-300 bg-white p-6 shadow-lg"
             @cancel.prevent="model = false"
             @close="onClose"
             @keydown="trapFocus"

@@ -11,6 +11,6 @@ const model = defineModel()
         v-model="model"
         type="radio"
         :value="value"
-        class="border border-solid border-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
+        class="iine-theme iine-radio border border-solid border-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
     >
 </template>

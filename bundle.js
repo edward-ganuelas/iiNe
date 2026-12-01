@@ -1,5 +1,7 @@
 import '@/assets/style.css'
 
+export { createTheme, IiNe, setTheme } from '@/theme.js'
+
 export { default as IiAlert } from '@/components/IiAlert.vue'
 export { default as IiBadge } from '@/components/IiBadge.vue'
 export { default as IiButton } from '@/components/IiButton.vue'

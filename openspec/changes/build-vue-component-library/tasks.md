@@ -35,9 +35,11 @@ Verification: 57 unit tests passed; the library and Storybook production builds 
 
 ## 6. Runtime theme overrides
 
-- [ ] 6.1 Define the specified semantic tokens and map them to namespaced CSS variables in relevant component styles, preserving existing defaults; verify no-plugin rendering and representative overrides for every token category with focused tests.
-- [ ] 6.2 Export `createTheme()`, the theme-only `IiNe` Vue plugin, and `setTheme`; verify independent baseline copies, side-effect-free factory use without a document, and partial updates across Vue apps without global component registration.
-- [ ] 6.3 Validate theme groups, keys, and CSS values; verify warnings identify invalid entries while valid siblings apply, previous values remain intact for invalid entries, and requests without a document warn without retaining server state.
-- [ ] 6.4 Document every supported token, its default and affected styles, factory usage, plugin installation, update and warning examples, shared document scope, browser requirement, and the difference from a full Tailwind config; explain the effect of applying a complete factory result and verify README and Storybook examples use the public API.
-- [ ] 6.5 Test real-browser theme changes across the five token categories, an already-open teleported dialog, and multiple apps; verify host styles remain unchanged and component defaults match an applied unmodified factory result.
-- [ ] 6.6 Rebuild the library and Storybook, run relevant tests, and verify both module formats, factory export, and theme updates in a packed Vue consumer without Tailwind.
+- [x] 6.1 Define the specified semantic tokens and map them to namespaced CSS variables in relevant component styles, preserving existing defaults; verify no-plugin rendering and representative overrides for every token category with focused tests.
+- [x] 6.2 Export `createTheme()`, the theme-only `IiNe` Vue plugin, and `setTheme`; verify independent baseline copies, side-effect-free factory use without a document, and partial updates across Vue apps without global component registration.
+- [x] 6.3 Validate theme groups, keys, and CSS values; verify warnings identify invalid entries while valid siblings apply, previous values remain intact for invalid entries, and requests without a document warn without retaining server state.
+- [x] 6.4 Document every supported token, its default and affected styles, factory usage, plugin installation, update and warning examples, shared document scope, browser requirement, and the difference from a full Tailwind config; explain the effect of applying a complete factory result and verify README and Storybook examples use the public API.
+- [x] 6.5 Test real-browser theme changes across the five token categories, an already-open teleported dialog, and multiple apps; verify host styles remain unchanged and component defaults match an applied unmodified factory result.
+- [x] 6.6 Rebuild the library and Storybook, run relevant tests, and verify both module formats, factory export, and theme updates in a packed Vue consumer without Tailwind.
+
+Verification: 69 unit tests passed; the library and Storybook builds and targeted lint passed. Real-browser checks covered all token categories, an open teleported dialog, shared applications, CSS variable references, host isolation, and baseline parity. The packed consumer built without Tailwind and verified ESM/CommonJS exports and runtime theme updates. Storybook emitted existing dependency warnings about Browserslist data, eval, and bundle size.

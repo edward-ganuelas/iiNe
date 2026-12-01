@@ -15,7 +15,7 @@ defineProps({
 <template>
     <component
         :is="listType"
-        :class="['ml-2 text-base font-normal', hideListStyle ? 'list-none' : listType === 'ul' ? 'list-disc' : 'list-decimal']"
+        :class="['iine-theme iine-list ml-2 text-base font-normal', hideListStyle ? 'list-none' : listType === 'ul' ? 'list-disc' : 'list-decimal']"
     >
         <slot />
     </component>

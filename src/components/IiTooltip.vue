@@ -25,7 +25,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 
 <template>
     <span
-        class="relative inline-flex"
+        class="iine-theme relative inline-flex"
         @mouseenter="hovered = true"
         @mouseleave="hovered = false; resetDismissal()"
         @focusin="focused = true"
@@ -35,7 +35,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             v-bind="$attrs"
             type="button"
             :aria-describedby="id"
-            class="cursor-help underline decoration-dotted"
+            class="iine-theme cursor-help underline decoration-dotted"
         >
             <slot name="trigger" />
         </button>
@@ -43,7 +43,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
             v-show="visible"
             :id="id"
             role="tooltip"
-            class="absolute bottom-full left-0 z-10 rounded bg-neutral-900 px-2 py-1 text-sm text-white"
+            class="iine-theme iine-tooltip absolute bottom-full left-0 z-10 rounded bg-neutral-900 px-2 py-1 text-sm text-white"
         >
             <slot />
         </span>

@@ -1,3 +1,120 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer iine-theme {
+    :where(.iine-theme) {
+        color: var(--iine-colors-text, revert-layer);
+        font-family: var(--iine-typography-font-family, revert-layer);
+    }
+}
+
+.iine-button {
+    border-color: var(--iine-colors-control-border, #404040);
+    border-radius: var(--iine-radius-pill, 9999px);
+    padding: var(--iine-spacing-button-y, 0.5rem) var(--iine-spacing-button-x, 1.75rem);
+}
+
+.iine-control, .iine-check, .iine-radio {
+    border-color: var(--iine-colors-control-border, #404040);
+}
+
+.iine-control, .iine-check {
+    border-radius: var(--iine-radius-control, 0.25rem);
+}
+
+.iine-control {
+    padding: var(--iine-spacing-control, 0.25rem);
+}
+
+.iine-input {
+    border-color: var(--iine-colors-input-border, #000);
+}
+
+.iine-card, .iine-dialog {
+    border-color: var(--iine-colors-container-border, #d4d4d4);
+    background-color: var(--iine-colors-surface, #fff);
+}
+
+.iine-card, .iine-dialog, .iine-alert, .iine-tooltip {
+    border-radius: var(--iine-radius-container, 0.25rem);
+}
+
+.iine-card, .iine-alert {
+    padding: var(--iine-spacing-container, 1rem);
+}
+
+.iine-alert {
+    border-color: var(--iine-colors-alert-border, #0369a1);
+    background-color: var(--iine-colors-alert-surface, #f0f9ff);
+    color: var(--iine-colors-alert-text, #0c4a6e);
+}
+
+.iine-badge {
+    border-radius: var(--iine-radius-pill, 9999px);
+    background-color: var(--iine-colors-badge-surface, #f5f5f5);
+    color: var(--iine-colors-badge-text, #262626);
+    padding: var(--iine-spacing-badge-y, 0.25rem) var(--iine-spacing-badge-x, 0.5rem);
+    font-weight: var(--iine-typography-medium-weight, 500);
+}
+
+.iine-badge, .iine-tooltip {
+    font-size: var(--iine-typography-small-size, 0.875rem);
+}
+
+.iine-dialog {
+    padding: var(--iine-spacing-dialog, 1.5rem);
+    box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--iine-shadows-dialog, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
+}
+
+.iine-dialog::backdrop {
+    background-color: var(--iine-colors-backdrop, rgb(0 0 0 / 0.5));
+}
+
+.iine-tooltip {
+    background-color: var(--iine-colors-tooltip-surface, #171717);
+    color: var(--iine-colors-tooltip-text, #fff);
+    padding: var(--iine-spacing-tooltip-y, 0.25rem) var(--iine-spacing-tooltip-x, 0.5rem);
+}
+
+.iine-tablist {
+    border-color: var(--iine-colors-container-border, #d4d4d4);
+}
+
+.iine-tab {
+    padding: var(--iine-spacing-tab-y, 0.5rem) var(--iine-spacing-tab-x, 1rem);
+}
+
+.iine-tab[aria-selected="true"] {
+    border-color: var(--iine-colors-selected-border, #171717);
+    font-weight: var(--iine-typography-bold-weight, 700);
+}
+
+.iine-panel {
+    padding-top: var(--iine-spacing-panel-y, 1rem);
+    padding-bottom: var(--iine-spacing-panel-y, 1rem);
+}
+
+.iine-list, .iine-paragraph {
+    font-size: var(--iine-typography-body-size, 1rem);
+    font-weight: var(--iine-typography-normal-weight, 400);
+}
+
+.iine-list {
+    margin-left: var(--iine-spacing-list-indent, 0.5rem);
+}
+
+.iine-paragraph {
+    margin-bottom: var(--iine-spacing-paragraph-gap, 0.25rem);
+}
+
+.iine-heading {
+    font-weight: var(--iine-typography-bold-weight, 700);
+}
+
+h1.iine-heading { font-size: var(--iine-typography-heading1-size, 1.875rem); }
+h2.iine-heading { font-size: var(--iine-typography-heading2-size, 1.5rem); }
+h3.iine-heading { font-size: var(--iine-typography-heading3-size, 1.25rem); }
+h4.iine-heading { font-size: var(--iine-typography-heading4-size, 1.125rem); }
+h5.iine-heading { font-size: var(--iine-typography-heading5-size, 1rem); }
+h6.iine-heading { font-size: var(--iine-typography-heading6-size, 1rem); }

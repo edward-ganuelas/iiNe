@@ -32,3 +32,12 @@
 - [x] 5.2 Run the component test suite, library and Storybook builds, and a case-sensitive filesystem build; resolve failures and record the results.
 
 Verification: 57 unit tests passed; the library and Storybook production builds passed. A library build from a case-sensitive NTFS copy passed, and an incorrectly cased component path was confirmed not to resolve. The packed consumer build and browser checks passed without Tailwind. Storybook reported existing dependency warnings about Browserslist data, eval, and bundle size.
+
+## 6. Runtime theme overrides
+
+- [ ] 6.1 Define the specified semantic tokens and map them to namespaced CSS variables in relevant component styles, preserving existing defaults; verify no-plugin rendering and representative overrides for every token category with focused tests.
+- [ ] 6.2 Export the theme-only `IiNe` Vue plugin and `setIiNeTheme` API; verify partial installation and successive runtime updates merge across Vue apps without globally registering components.
+- [ ] 6.3 Validate theme groups, keys, and CSS values; verify warnings identify invalid entries while valid siblings apply, previous values remain intact for invalid entries, and requests without a document warn without retaining server state.
+- [ ] 6.4 Document every supported token, its default and affected styles, plugin installation, update and warning examples, shared document scope, browser requirement, and the difference from a full Tailwind config; verify README and Storybook examples use the public API.
+- [ ] 6.5 Test real-browser theme changes across the five token categories, an already-open teleported dialog, and multiple apps; verify host styles and default component appearance remain unchanged without overrides.
+- [ ] 6.6 Rebuild the library and Storybook, run relevant tests, and verify both module formats and theme updates in a packed Vue consumer without Tailwind.

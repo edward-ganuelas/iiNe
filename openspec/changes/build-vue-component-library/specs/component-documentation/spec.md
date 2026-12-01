@@ -26,3 +26,10 @@ The documentation SHALL explain package installation and component and styleshee
 #### Scenario: Install and use the library
 - **WHEN** a consumer reads the getting-started guidance
 - **THEN** they can identify how to install the package and import components and styles
+
+### Requirement: Theme documentation
+The documentation SHALL describe plugin installation, the runtime update API, each supported semantic token and its default and affected styles, document-wide scope, merge behavior, and warnings for invalid entries. It SHALL distinguish these tokens from an arbitrary Tailwind configuration.
+
+#### Scenario: Customize and update a theme
+- **WHEN** a consumer follows the documented plugin and runtime update examples
+- **THEN** they can apply supported overrides without configuring Tailwind or globally registering components

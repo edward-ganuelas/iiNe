@@ -27,6 +27,42 @@ The package SHALL use the consuming application's compatible Vue 3 installation 
 - **WHEN** a consumer installs the package alongside a compatible Vue 3 version
 - **THEN** its components use the application's Vue runtime
 
+### Requirement: Optional theme plugin
+The package SHALL export a Vue plugin named `IiNe` that accepts an optional `theme` object on installation. Installation SHALL merge valid overrides into the document-wide iiNe theme without registering components globally. Named component imports SHALL work without the plugin.
+
+#### Scenario: Install with partial overrides
+- **WHEN** a consumer installs `IiNe` with supported theme overrides
+- **THEN** the overrides apply to iiNe components throughout the document and unspecified tokens retain their current values
+
+#### Scenario: Import without installing
+- **WHEN** a consumer imports a named component with no theme overrides in the document
+- **THEN** it renders with default styling
+
+### Requirement: Runtime theme updates
+The package SHALL export `setIiNeTheme`, which merges a partial semantic token object into the current document-wide iiNe theme. Valid updates SHALL take effect without rebuilding styles or remounting components.
+
+#### Scenario: Merge successive updates
+- **WHEN** a consumer updates one token after setting another
+- **THEN** components use both overrides and unspecified tokens retain their existing values
+
+#### Scenario: Shared document scope
+- **WHEN** multiple Vue applications render iiNe components in the same document
+- **THEN** they and teleported iiNe components use the same current theme
+
+### Requirement: Invalid theme entries
+Plugin installation and runtime updates SHALL warn about unknown groups, unknown keys, and invalid values, ignore those entries, and apply valid entries from the same object.
+
+#### Scenario: Mixed valid and invalid overrides
+- **WHEN** an override contains both a supported valid token and an invalid or unknown entry
+- **THEN** the valid token is applied, the invalid entry is ignored, and a warning identifies it
+
+### Requirement: Theme API without a document
+The package SHALL be importable without a browser document. An attempt to apply theme overrides without a document SHALL warn that the theme was not applied and SHALL NOT retain overrides across server requests.
+
+#### Scenario: Server-side theme request
+- **WHEN** theme overrides are supplied where no document is available
+- **THEN** a warning reports that they were not applied and no cross-request theme state is retained
+
 ### Requirement: Consistent package metadata
 The package metadata SHALL point to files included in the distributable archive for every documented import path.
 

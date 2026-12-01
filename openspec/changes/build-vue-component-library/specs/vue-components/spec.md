@@ -13,6 +13,29 @@ The library SHALL provide button, heading, input, list, paragraph, checkbox, rad
 - **WHEN** a consumer renders a public component with its documented minimum inputs
 - **THEN** it renders its intended content and default styling without requiring application-specific CSS
 
+### Requirement: Semantic theme tokens
+Components SHALL use the documented iiNe theme tokens for customizable colors, border radius, spacing, typography, and shadows, with defaults matching the existing appearance. Tokens SHALL affect relevant component styles, including styles rendered in teleported dialogs.
+
+#### Scenario: Defaults without a plugin
+- **WHEN** components render without a theme plugin or overrides
+- **THEN** they retain their existing default appearance
+
+#### Scenario: Override a token
+- **WHEN** a consumer supplies a valid theme token
+- **THEN** all relevant iiNe component styles in the document use the overridden value
+
+### Requirement: Supported theme token names
+The theme SHALL accept only the semantic token names listed below, grouped under `colors`, `radius`, `spacing`, `typography`, and `shadows`.
+
+#### Scenario: Supported categories
+- **WHEN** a consumer overrides supported color, radius, spacing, typography, or shadow keys
+- **THEN** relevant component styles reflect each valid value without requiring a Tailwind build
+  - `colors`: `text`, `controlBorder`, `inputBorder`, `containerBorder`, `selectedBorder`, `surface`, `badgeSurface`, `badgeText`, `alertBorder`, `alertSurface`, `alertText`, `tooltipSurface`, `tooltipText`, `backdrop`.
+  - `radius`: `control`, `container`, `pill`.
+  - `spacing`: `control`, `buttonX`, `buttonY`, `badgeX`, `badgeY`, `container`, `dialog`, `tabX`, `tabY`, `panelY`, `listIndent`, `paragraphGap`, `tooltipX`, `tooltipY`.
+  - `typography`: `fontFamily`, `bodySize`, `smallSize`, `heading1Size`, `heading2Size`, `heading3Size`, `heading4Size`, `heading5Size`, `heading6Size`, `normalWeight`, `mediumWeight`, `boldWeight`.
+  - `shadows`: `dialog`.
+
 ### Requirement: Consistent component composition
 Components SHALL expose documented props, slots, and events appropriate to their roles, accept standard HTML attributes on the relevant element, and support consumer-supplied classes alongside their defaults.
 

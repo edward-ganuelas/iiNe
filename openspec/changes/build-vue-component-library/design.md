@@ -13,6 +13,7 @@ The project already uses Vue 3, Vite, Tailwind 3, Vitest, and Storybook. Five ba
 **Non-Goals:**
 - Publishing to a package registry or creating a separate documentation website.
 - Supporting Vue 2, a full design-token system, or compatibility with undocumented legacy APIs.
+- Compiling arbitrary Tailwind configuration at runtime or providing server-rendered theme injection.
 
 ## Decisions
 
@@ -28,9 +29,13 @@ The project already uses Vue 3, Vite, Tailwind 3, Vitest, and Storybook. Five ba
 
 6. **Test behavior at appropriate boundaries.** Use Vitest and Vue Test Utils for value synchronization, dynamic props, disabled behavior, semantic markup, events, and interaction edge cases. Verify focus-dependent interactions in a real browser as well as unit tests, since jsdom cannot prove native dialog behavior. Build Storybook and run a clean packed-package consumer build that imports components and CSS and checks a representative rendered component without Tailwind.
 
+7. **Use document-wide semantic CSS variables.** Export the optional `IiNe` Vue plugin and `setIiNeTheme` update function. The plugin accepts `{ theme: { colors, radius, spacing, typography, shadows } }`; updates accept the same inner object and merge valid values. Map only the token names in the component spec to namespaced `--iine-*` variables on the document root. Static, precompiled component styles consume those variables with fallbacks matching existing appearances, so no plugin or Tailwind setup is required for defaults. The plugin configures theming only and does not register components. A single document-level theme intentionally applies across Vue apps and teleported content. Validate supported CSS values for each token, warn for unknown groups, keys, or invalid values, and retain prior values for invalid entries while applying valid siblings. Document the browser requirement and warn rather than silently ignoring theme requests without a document. A full Tailwind config is not a runtime compiler and is not accepted as a theme.
+
 ## Risks / Trade-offs
 
 - [Tailwind utility collisions or missing styles] -> Avoid global resets, use static classes, and exercise the packed CSS in a clean consumer.
+- [Document-wide theme affects multiple apps] -> Namespace variables, document the shared scope and merge behavior, and test that unrelated host styles remain unchanged.
+- [Theme overrides can reduce readability] -> Document affected styles and provide accessible examples; consumers remain responsible for their selected contrast.
 - [Complex focus interactions can regress accessibility] -> Follow established patterns and verify modal, tooltip, and tabs in a browser with keyboard and focus assertions.
 - [Case-insensitive development environments can hide broken paths] -> Correct import casing and validate builds on a case-sensitive filesystem as well as locally.
 - [ESM/CJS or CSS tree-shaking differences] -> Inspect the packed archive and exercise both entry points and the explicit stylesheet import.

@@ -1,45 +1,26 @@
-import { assert, expect, test } from 'vitest'
-import IiButton from '@/components/IiButton.vue'
+import { expect, test, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
+import IiButton from '@/components/IiButton.vue'
 
-test('it mounts', () => {
+test('forwards content, attributes, classes, and native clicks', async () => {
+    const click = vi.fn()
     const wrapper = mount(IiButton, {
-        props: {
-            label: 'test',
-            ariaLabel: 'test aria label'
-        }
+        attrs: { class: 'custom', 'aria-label': 'Save changes', onClick: click },
+        slots: { default: 'Save' }
     })
 
-    assert.isOk(wrapper)
-    expect(wrapper.text()).toContain('test')
-    expect(wrapper.attributes('aria-label')).toBe('test aria label')
+    expect(wrapper.text()).toBe('Save')
+    expect(wrapper.attributes('type')).toBe('button')
+    expect(wrapper.attributes('aria-label')).toBe('Save changes')
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'rounded-full']))
+    await wrapper.trigger('click')
+    expect(click).toHaveBeenCalledOnce()
 })
 
-test('prop classes should be added to the button\'s class', () => {
-    const wrapper = mount(IiButton, {
-        props: {
-            label: 'test',
-            ariaLabel: 'test aria label',
-            classes: ['testClass']
-        }
-    })
-
-    assert.isOk(wrapper)
-    expect(wrapper.text()).toContain('test')
-    expect(wrapper.attributes('aria-label')).toBe('test aria label')
-    expect(wrapper.classes('testClass')).toBe(true)
-})
-
-test('button click emits onClick', async () => {
-    const wrapper = mount(IiButton, {
-        props: {
-            label: 'test',
-            ariaLabel: 'test aria label',
-            primary: true
-        }
-    })
-
-    assert.isOk(wrapper)
-    await wrapper.find('button').trigger('click')
-    expect(wrapper.emitted()).toHaveProperty('onClick')
+test('disabled button does not activate', async () => {
+    const click = vi.fn()
+    const wrapper = mount(IiButton, { attrs: { disabled: true, onClick: click } })
+    await wrapper.trigger('click')
+    expect(wrapper.attributes('disabled')).toBeDefined()
+    expect(click).not.toHaveBeenCalled()
 })

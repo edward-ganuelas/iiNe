@@ -5,6 +5,9 @@ export default {
     "./src/**/*.{vue,js,ts,jsx,tsx}",
     "./bundle.js"
   ],
+  corePlugins: {
+    preflight: false
+  },
   theme: {
     extend: {
       colors: {

@@ -1,46 +1,25 @@
 <script setup>
-import { useCssClass } from '@/composables/useCssClass';
-const props = defineProps({
-    inputType: {
-        type: String,
-        default: 'text'
-    },
-    classes: {
-        type: Array,
-        default: () => []
-    },
-    ariaLabelledById: {
-        type: String
-    },
-    id: {
-        type: String
-    },
-    name: {
-        type: String
-    },
-    dataTestId: {
-        type: [String, Object],
-        default: () => null
+defineProps({
+    modelValue: {
+        type: [String, Number],
+        default: ''
     }
 })
-const emits = defineEmits(['onChange']);
 
-const defaultClasses = Object.freeze([
-    'border-black',
-    'rounded',
-    'border-solid',
-    'border',
-    'p-1'
-])
+const emit = defineEmits(['update:modelValue'])
 
-const { classes } = useCssClass(props, defaultClasses);
-
+function updateValue(event) {
+    if (!event.target.disabled) {
+        emit('update:modelValue', event.target.value)
+    }
+}
 </script>
 
 <template>
     <input
-        :class="classes"
-        :aria-labelledby="ariaLabelledById"
-        :type="inputType" @change="() => emits('onChange')"
-        :data-test-id="dataTestId"/>
+        type="text"
+        :value="modelValue"
+        class="iine-theme iine-input iine-control rounded border border-solid border-black p-1 disabled:cursor-not-allowed disabled:opacity-50"
+        @input="updateValue"
+    >
 </template>

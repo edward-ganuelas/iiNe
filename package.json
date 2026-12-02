@@ -8,12 +8,13 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:unit": "vitest",
+    "test:types": "tsc -p tests/types/tsconfig.json && tsc -p tests/types/tsconfig.bundler.json",
     "coverage": "vitest --coverage",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
-  "dependencies": {
+  "peerDependencies": {
     "vue": "^3.4.29"
   },
   "devDependencies": {
@@ -37,18 +38,32 @@
     "postcss": "^8.4.39",
     "storybook": "^8.2.2",
     "tailwindcss": "^3.4.4",
+    "typescript": "5.5.3",
     "vite": "^5.3.1",
+    "vue": "^3.4.29",
     "vitest": "^2.0.3"
   },
   "files": [
-    "dist"
+    "dist",
+    "index.d.ts",
+    "index.d.cts"
   ],
   "main": "./dist/iine.umd.cjs",
   "module": "./dist/iine.js",
+  "types": "./index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
-      "import": "./dist/iine.js",
-      "require": "./dist/iine.umd.cjs"
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./dist/iine.js"
+      },
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./dist/iine.umd.cjs"
+      }
     },
     "./style.css": "./dist/style.css"
   }

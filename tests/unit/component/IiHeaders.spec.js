@@ -1,17 +1,18 @@
-import { assert, expect, test } from 'vitest'
-import IiHeaders from '@/components/iiHeaders.vue'
+import { expect, test } from 'vitest'
 import { mount } from '@vue/test-utils'
+import IiHeaders from '@/components/IiHeaders.vue'
 
-test('it mounts', () => {
+test('updates heading element and style while retaining content and attributes', async () => {
     const wrapper = mount(IiHeaders, {
-        props: {
-            headingType: '1'
-        },
-        slots: {
-            default: 'Heading'
-        }
+        attrs: { id: 'title', class: 'custom' },
+        slots: { default: 'Heading' }
     })
-
-    assert.isOk(wrapper)
-    expect(wrapper.text()).toContain('Heading')
+    expect(wrapper.element.tagName).toBe('H1')
+    expect(wrapper.classes()).toContain('text-3xl')
+    await wrapper.setProps({ headingType: '3' })
+    expect(wrapper.element.tagName).toBe('H3')
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['text-xl', 'custom']))
+    expect(wrapper.classes()).not.toContain('text-3xl')
+    expect(wrapper.attributes('id')).toBe('title')
+    expect(wrapper.text()).toBe('Heading')
 })

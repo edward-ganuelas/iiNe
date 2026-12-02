@@ -48,9 +48,33 @@ function save() {
 </template>
 ```
 
-The package exports `IiAlert`, `IiBadge`, `IiButton`, `IiCard`, `IiCheckbox`, `IiDialog`, `IiHeaders`, `IiInput`, `IiList`, `IiParagraph`, `IiRadio`, `IiSelect`, `IiTabs`, `IiTextarea`, and `IiTooltip`. ESM and CommonJS named imports are supported.
+The package exports `IiAlert`, `IiBadge`, `IiButton`, `IiCard`, `IiCheckbox`, `IiDialog`, `IiHeaders`, `IiInput`, `IiList`, `IiNav`, `IiNavItem`, `IiParagraph`, `IiRadio`, `IiSelect`, `IiTabs`, `IiTextarea`, and `IiTooltip`. ESM and CommonJS named imports are supported.
 
 Run `npm run storybook` for component API references, examples, and accessibility guidance.
+
+### Navigation
+
+Provide a unique drawer ID and an accessible label. The hamburger opens a side drawer at all viewport sizes; Escape, the close button, or an ordinary link activation closes it and returns focus to the trigger.
+
+```vue
+<script setup>
+import { IiNav, IiNavItem } from 'iine'
+</script>
+
+<template>
+  <IiNav id="main-navigation" label="Main navigation">
+    <template #brand><strong>My site</strong></template>
+    <IiNavItem href="/">Home</IiNavItem>
+    <IiNavItem>
+      <template #link="{ attrs }">
+        <RouterLink to="/about" v-bind="attrs">About</RouterLink>
+      </template>
+    </IiNavItem>
+  </IiNav>
+</template>
+```
+
+The default item slot supplies native link content; use the `link` slot for a custom link and bind its `attrs` to that link. Router components must be provided by the application.
 
 ## Theming
 

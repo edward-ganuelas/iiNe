@@ -83,6 +83,8 @@ export const IiDialog: DefineComponent<{
     modelValue?: boolean
     'onUpdate:modelValue'?: (value: boolean) => void
 }>
+export const IiFooter: DefineComponent
+export const IiHeader: DefineComponent
 export const IiHeaders: DefineComponent<{
     headingType?: '1' | '2' | '3' | '4' | '5' | '6'
 }>

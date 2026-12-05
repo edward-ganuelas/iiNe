@@ -71,6 +71,37 @@
     background-color: var(--iine-colors-backdrop, rgb(0 0 0 / 0.5));
 }
 
+.iine-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--iine-spacing-container, 1rem);
+    padding: var(--iine-spacing-container, 1rem);
+}
+
+.iine-header-content, .iine-header-navigation {
+    min-width: 0;
+}
+
+.iine-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--iine-spacing-container, 1rem);
+    padding: var(--iine-spacing-container, 1rem);
+}
+
+.iine-footer > * {
+    min-width: 0;
+}
+
+@media (min-width: 1024px) {
+    .iine-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+}
+
 .iine-nav {
     display: flex;
     align-items: center;

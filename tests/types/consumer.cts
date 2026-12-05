@@ -1,5 +1,5 @@
-import iine = require('iine')
-import type { ThemeOverrides } from 'iine'
+import iine = require('@eightrayedsun/iine')
+import type { ThemeOverrides } from '@eightrayedsun/iine'
 import { h } from 'vue'
 
 const overrides: ThemeOverrides = { colors: { controlBorder: '#123456' } }

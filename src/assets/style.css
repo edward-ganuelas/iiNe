@@ -71,6 +71,51 @@
     background-color: var(--iine-colors-backdrop, rgb(0 0 0 / 0.5));
 }
 
+.iine-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--iine-spacing-container, 1rem);
+}
+
+.iine-nav > .iine-nav-menu {
+    display: none;
+}
+
+.iine-nav-drawer {
+    position: fixed;
+    inset: 0 auto 0 0;
+    box-sizing: border-box;
+    width: min(20rem, 100vw);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    overflow-y: auto;
+    border-radius: 0;
+}
+
+.iine-nav-list.iine-list {
+    margin: 0;
+    padding: 0;
+}
+
+@media (min-width: 1024px) {
+    .iine-nav > .iine-nav-trigger {
+        display: none;
+    }
+
+    .iine-nav > .iine-nav-menu {
+        display: block;
+    }
+
+    .iine-nav > .iine-nav-menu .iine-nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--iine-spacing-container, 1rem);
+    }
+}
+
 .iine-tooltip {
     background-color: var(--iine-colors-tooltip-surface, #171717);
     color: var(--iine-colors-tooltip-text, #fff);

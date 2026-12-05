@@ -94,6 +94,11 @@ export const IiList: DefineComponent<{
     listType?: 'ul' | 'ol'
     hideListStyle?: boolean
 }>
+export const IiNav: DefineComponent<{
+    id: string
+    label: string
+}>
+export const IiNavItem: DefineComponent<{ href?: string }>
 export const IiParagraph: DefineComponent
 export const IiRadio: DefineComponent<{
     value: unknown

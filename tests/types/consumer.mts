@@ -1,7 +1,7 @@
 import { createApp, h } from 'vue'
 import {
     createTheme, IiNe, setTheme, IiAlert, IiBadge, IiButton, IiCard, IiCheckbox,
-    IiDialog, IiHeaders, IiInput, IiList, IiParagraph, IiRadio, IiSelect,
+    IiDialog, IiHeaders, IiInput, IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect,
     IiTabs, IiTextarea, IiTooltip
 } from 'iine'
 import type { Theme, ThemeOverrides } from 'iine'
@@ -16,11 +16,13 @@ createApp({}).use(IiNe)
 createApp({}).use(IiNe, { theme: overrides })
 h(IiInput, { modelValue: 1, 'onUpdate:modelValue': (value: string) => value.toUpperCase() })
 h(IiTabs, { id: 'tabs', label: 'Choices', tabs: [{ id: 'a', label: 'A' }], modelValue: 'a' })
+h(IiNav, { id: 'main-menu', label: 'Main navigation' })
+h(IiNavItem, { href: '/home' })
 h(IiCheckbox, { modelValue: ['a'], 'onUpdate:modelValue': (value: string[]) => value.join() })
 h(IiRadio, { value: 'a', modelValue: 'a', 'onUpdate:modelValue': (value: string) => value.toUpperCase() })
 h(IiSelect, { modelValue: new Set(['a']), 'onUpdate:modelValue': (value: Set<string>) => value.size })
 const components = [IiAlert, IiBadge, IiButton, IiCard, IiCheckbox, IiDialog, IiHeaders, IiInput,
-    IiList, IiParagraph, IiRadio, IiSelect, IiTabs, IiTextarea, IiTooltip]
+    IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect, IiTabs, IiTextarea, IiTooltip]
 void components
 
 // @ts-expect-error Unknown token names are not accepted.

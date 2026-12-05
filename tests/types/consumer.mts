@@ -3,9 +3,9 @@ import {
     createTheme, IiNe, setTheme, IiAlert, IiBadge, IiButton, IiCard, IiCheckbox,
     IiDialog, IiFooter, IiHeader, IiHeaders, IiInput, IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect,
     IiTabs, IiTextarea, IiTooltip
-} from 'iine'
-import type { Theme, ThemeOverrides } from 'iine'
-import 'iine/style.css'
+} from '@eightrayedsun/iine'
+import type { Theme, ThemeOverrides } from '@eightrayedsun/iine'
+import '@eightrayedsun/iine/style.css'
 
 const theme: Theme = createTheme()
 theme.colors.controlBorder = 'var(--brand-border, #404040)'

@@ -1,7 +1,7 @@
 import { createApp, h } from 'vue'
 import {
     createTheme, IiNe, setTheme, IiAlert, IiBadge, IiButton, IiCard, IiCheckbox,
-    IiDialog, IiHeaders, IiInput, IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect,
+    IiDialog, IiFooter, IiHeader, IiHeaders, IiInput, IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect,
     IiTabs, IiTextarea, IiTooltip
 } from 'iine'
 import type { Theme, ThemeOverrides } from 'iine'
@@ -18,10 +18,12 @@ h(IiInput, { modelValue: 1, 'onUpdate:modelValue': (value: string) => value.toUp
 h(IiTabs, { id: 'tabs', label: 'Choices', tabs: [{ id: 'a', label: 'A' }], modelValue: 'a' })
 h(IiNav, { id: 'main-menu', label: 'Main navigation' })
 h(IiNavItem, { href: '/home' })
+h(IiHeader)
+h(IiFooter)
 h(IiCheckbox, { modelValue: ['a'], 'onUpdate:modelValue': (value: string[]) => value.join() })
 h(IiRadio, { value: 'a', modelValue: 'a', 'onUpdate:modelValue': (value: string) => value.toUpperCase() })
 h(IiSelect, { modelValue: new Set(['a']), 'onUpdate:modelValue': (value: Set<string>) => value.size })
-const components = [IiAlert, IiBadge, IiButton, IiCard, IiCheckbox, IiDialog, IiHeaders, IiInput,
+const components = [IiAlert, IiBadge, IiButton, IiCard, IiCheckbox, IiDialog, IiFooter, IiHeader, IiHeaders, IiInput,
     IiList, IiNav, IiNavItem, IiParagraph, IiRadio, IiSelect, IiTabs, IiTextarea, IiTooltip]
 void components
 

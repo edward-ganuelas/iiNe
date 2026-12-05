@@ -48,9 +48,38 @@ function save() {
 </template>
 ```
 
-The package exports `IiAlert`, `IiBadge`, `IiButton`, `IiCard`, `IiCheckbox`, `IiDialog`, `IiHeaders`, `IiInput`, `IiList`, `IiNav`, `IiNavItem`, `IiParagraph`, `IiRadio`, `IiSelect`, `IiTabs`, `IiTextarea`, and `IiTooltip`. ESM and CommonJS named imports are supported.
+The package exports `IiAlert`, `IiBadge`, `IiButton`, `IiCard`, `IiCheckbox`, `IiDialog`, `IiFooter`, `IiHeader`, `IiHeaders`, `IiInput`, `IiList`, `IiNav`, `IiNavItem`, `IiParagraph`, `IiRadio`, `IiSelect`, `IiTabs`, `IiTextarea`, and `IiTooltip`. ESM and CommonJS named imports are supported.
 
 Run `npm run storybook` for component API references, examples, and accessibility guidance.
+
+### Page header and footer
+
+Use these components at page level for native banner and content-info landmarks. A header or footer nested inside a section retains the native semantics of that context. `IiHeader` accepts general content in its default slot and optional navigation in its `navigation` slot; `IiFooter` renders only the content supplied in its default slot. Both adapt their layout to the available viewport.
+
+```vue
+<script setup>
+import { IiFooter, IiHeader, IiNav, IiNavItem } from 'iine'
+</script>
+
+<template>
+  <IiHeader>
+    <a href="/">Example site</a>
+    <template #navigation>
+      <IiNav id="page-navigation" label="Main navigation">
+        <IiNavItem href="/">Home</IiNavItem>
+        <IiNavItem href="/about">About</IiNavItem>
+      </IiNav>
+    </template>
+  </IiHeader>
+  <main>Page content</main>
+  <IiFooter>
+    <span>Example site</span>
+    <a href="/privacy">Privacy</a>
+  </IiFooter>
+</template>
+```
+
+Give each `IiNav` a unique ID and an accessible label. `IiHeaders` remains the separate component for heading levels.
 
 ### Navigation
 

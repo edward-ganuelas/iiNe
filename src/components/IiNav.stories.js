@@ -9,12 +9,12 @@ export default {
         id: { description: 'Unique, stable ID for the drawer.' },
         label: { description: 'Accessible name for the navigation and drawer.' },
         brand: { description: 'Optional branding shown beside the trigger.', control: false, table: { category: 'slots' } },
-        default: { description: 'Navigation items in the drawer.', control: false, table: { category: 'slots' } }
+        default: { description: 'Navigation items shown inline on desktop and in the drawer below desktop.', control: false, table: { category: 'slots' } }
     },
     parameters: {
         docs: {
             description: {
-                component: 'A hamburger opens a modal side drawer at all viewport sizes. Escape, the close button, or an ordinary link activation closes it; focus returns to the trigger. Provide a unique id and a meaningful label. The component has no custom events.'
+                component: 'Links appear inline at 1024px and wider. Below 1024px, a hamburger opens a modal side drawer. Escape, the close button, or an ordinary link activation closes it; focus returns to the trigger. Resizing to desktop closes the drawer. Provide a unique id and a meaningful label. The component has no custom events.'
             }
         }
     },

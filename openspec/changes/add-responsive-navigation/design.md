@@ -8,11 +8,11 @@ See the proposal for motivation. `IiDialog` already teleports a native modal dia
 
 **Goals:**
 - Compose navigation content without coupling the library to a router.
-- Reuse existing modal behavior and theme defaults while providing a usable drawer across viewport sizes.
+- Reuse existing modal behavior and theme defaults while providing a drawer below desktop widths.
 - Keep the addition compatible with existing components and package consumers.
 
 **Non-Goals:**
-- An inline desktop navigation mode, nested menu system, or router dependency.
+- A nested menu system or router dependency.
 - Changing the existing dialog's public behavior or introducing new theme tokens unnecessarily.
 
 ## Decisions
@@ -21,9 +21,11 @@ See the proposal for motivation. `IiDialog` already teleports a native modal dia
 
 Add `IiNav` with a branding slot and a default slot for items; `IiNavItem` renders a list item with a native link when given an `href`, and permits a consumer-supplied link through a slot-based composition path without nesting anchors. Preserve forwarded native link attributes and caller classes on the relevant elements. Consumers supply accessible text for custom links. This is more flexible than a fixed array of link definitions and supports router components without importing a router.
 
-### Use a modal side drawer at every size
+### Use inline navigation on desktop and a modal drawer below desktop
 
-Use an `IiButton` hamburger trigger and an `IiDialog` controlled by local reactive state. Place an `IiList` and a visible close button inside the dialog. A required stable, unique ID associates the trigger with the drawer, and a required navigation label names the landmark and dialog; the trigger has an accessible name and `aria-expanded` that tracks the open state. Style the dialog as a left-edge, viewport-height drawer with a width constrained to the viewport, vertical overflow handling, and theme-backed surface/backdrop. Explicitly override the existing centered dialog geometry without changing other dialogs. A non-modal overlay or a separate focus trap would duplicate existing accessibility behavior.
+Use inline navigation at the default Tailwind desktop breakpoint of 1024px. Below it, use an `IiButton` hamburger trigger and an `IiDialog` controlled by local reactive state. Move the same navigation landmark and `IiList` into the open dialog with Vue Teleport instead of mounting duplicate slotted components. A visible close button remains inside the dialog. A required stable, unique ID associates the trigger with the drawer, and a required navigation label names the landmark and dialog; the trigger has an accessible name and `aria-expanded` that tracks the open state. Style the dialog as a left-edge, viewport-height drawer with a width constrained to the viewport, vertical overflow handling, and theme-backed surface/backdrop. Explicitly override the existing centered dialog geometry without changing other dialogs. A non-modal overlay or a separate focus trap would duplicate existing accessibility behavior.
+
+On crossing to desktop with the drawer open, close it and move focus to the inline navigation so a hidden trigger does not retain focus or leave the modal blocking the page.
 
 ### Close on ordinary link activation
 

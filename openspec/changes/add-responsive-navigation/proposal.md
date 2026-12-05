@@ -7,7 +7,7 @@ iiNe has no reusable navigation component, leaving consumers to assemble and imp
 ## What Changes
 
 - Add a slot-based navigation component and companion navigation item component for consumer-provided links and content.
-- Provide a hamburger trigger and side drawer on mobile, tablet, and desktop; navigation links remain in the drawer when it is closed.
+- Show navigation links inline on desktop, with a hamburger trigger and side drawer on mobile and tablet.
 - Reuse existing iiNe components and theme tokens where appropriate, and document accessible interaction and composition.
 - Export the components and their TypeScript declarations, with examples and focused tests.
 

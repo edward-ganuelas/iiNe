@@ -2,20 +2,28 @@
 
 ## Purpose
 
-Provide composable navigation that remains usable and accessible across viewport sizes through a hamburger-triggered side drawer.
+Provide composable, accessible inline desktop navigation and a hamburger-triggered drawer on smaller viewports.
 
 ## ADDED Requirements
 
-### Requirement: Responsive navigation drawer
-The library SHALL provide navigation with a hamburger trigger that opens a side drawer on mobile, tablet, and desktop. Navigation items SHALL be hidden from view and keyboard access while the drawer is closed.
+### Requirement: Responsive navigation layout
+The library SHALL display navigation items inline at viewport widths of 1024px and above. Below 1024px, it SHALL provide a hamburger trigger that opens a side drawer, with items hidden from view and keyboard access while the drawer is closed.
 
-#### Scenario: Open navigation at each viewport size
-- **WHEN** a user activates the hamburger trigger on a mobile, tablet, or desktop viewport
+#### Scenario: Open navigation below desktop width
+- **WHEN** a user activates the hamburger trigger below 1024px
 - **THEN** the side drawer displays the supplied navigation items without horizontal viewport overflow
 
-#### Scenario: Closed navigation
-- **WHEN** the drawer is closed at any supported viewport size
+#### Scenario: Closed drawer below desktop width
+- **WHEN** the drawer is closed below 1024px
 - **THEN** navigation items are not visible or keyboard-focusable and the hamburger trigger remains available
+
+#### Scenario: Desktop navigation
+- **WHEN** the viewport is 1024px or wider
+- **THEN** the navigation items are visible inline and the hamburger trigger is hidden
+
+#### Scenario: Resize an open drawer to desktop
+- **WHEN** the viewport becomes 1024px or wider while the drawer is open
+- **THEN** the drawer closes, background interaction is restored, and focus moves to the inline navigation
 
 ### Requirement: Composable navigation items
 The navigation component SHALL accept consumer-supplied content through slots and provide a companion navigation item component that supports native links and consumer-provided link content.

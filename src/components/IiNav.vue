@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import IiButton from './IiButton.vue'
 import IiDialog from './IiDialog.vue'
 import IiList from './IiList.vue'
@@ -10,6 +10,27 @@ defineProps({
 })
 
 const open = ref(false)
+const drawerTarget = ref(null)
+const navigation = ref(null)
+let desktopQuery
+
+async function onViewportChange(event) {
+    if (!event.matches || !open.value) return
+    open.value = false
+    await nextTick()
+    const target = navigation.value?.querySelector('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    if (target) target.focus()
+    else navigation.value?.focus()
+}
+
+onMounted(() => {
+    desktopQuery = window.matchMedia('(min-width: 1024px)')
+    desktopQuery.addEventListener('change', onViewportChange)
+})
+
+onBeforeUnmount(() => {
+    desktopQuery?.removeEventListener('change', onViewportChange)
+})
 
 function onItemClick(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -34,11 +55,14 @@ function onItemClick(event) {
         </IiButton>
         <IiDialog :id="id" v-model="open" :label="label" class="iine-nav-drawer">
             <IiButton :aria-label="`Close ${label}`" @click="open = false">Close</IiButton>
-            <nav :aria-label="label">
+            <div ref="drawerTarget" />
+        </IiDialog>
+        <Teleport :to="drawerTarget || 'body'" :disabled="!open">
+            <nav ref="navigation" :aria-label="label" class="iine-nav-menu" tabindex="-1">
                 <IiList class="iine-nav-list" @click="onItemClick">
                     <slot />
                 </IiList>
             </nav>
-        </IiDialog>
+        </Teleport>
     </div>
 </template>

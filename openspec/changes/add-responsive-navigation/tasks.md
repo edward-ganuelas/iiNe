@@ -16,4 +16,4 @@
 - [x] 3.1 Export both components and add TypeScript declarations; update ESM and CommonJS consumer fixtures and verify with `npm run test:types`.
 - [x] 3.2 Update the README component inventory and add a navigation usage example; verify imports and documented slots match the public API.
 - [x] 3.3 Run focused navigation and existing dialog tests, then build the package and verify its bundled stylesheet includes drawer styles.
-- [x] 3.4 Verify in a real browser at mobile, tablet, and desktop widths that the drawer fits without horizontal overflow, the trigger remains available, modal focus and Escape work, and existing dialogs retain their layout.
+- [x] 3.4 Verify in a real browser at mobile and tablet widths that the drawer fits without horizontal overflow and modal focus and Escape work; verify inline navigation at desktop width and existing dialog layout.

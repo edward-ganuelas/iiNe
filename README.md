@@ -54,7 +54,7 @@ Run `npm run storybook` for component API references, examples, and accessibilit
 
 ### Navigation
 
-Provide a unique drawer ID and an accessible label. The hamburger opens a side drawer at all viewport sizes; Escape, the close button, or an ordinary link activation closes it and returns focus to the trigger.
+Provide a unique drawer ID and an accessible label. Navigation links appear inline at desktop widths (1024px and wider); below that, a hamburger opens a side drawer. Escape, the close button, or an ordinary link activation closes the drawer and returns focus to the trigger. Resizing to desktop closes an open drawer and moves focus to the inline navigation.
 
 ```vue
 <script setup>

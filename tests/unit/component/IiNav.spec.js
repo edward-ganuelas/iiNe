@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { afterEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { nextTick } from 'vue'
 import IiNav from '@/components/IiNav.vue'
 import IiNavItem from '@/components/IiNavItem.vue'
@@ -10,8 +10,16 @@ function mockDialog() {
     HTMLDialogElement.prototype.close = function () { this.open = false }
 }
 
+beforeEach(() => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn()
+    })))
+})
+
 afterEach(() => {
     vi.restoreAllMocks()
+    vi.unstubAllGlobals()
     delete HTMLDialogElement.prototype.showModal
     delete HTMLDialogElement.prototype.close
     document.body.innerHTML = ''
@@ -97,8 +105,9 @@ test('ordinary native and custom link clicks close without preventing their beha
     })
     const trigger = wrapper.get('button')
     const drawer = document.getElementById('menu')
-    for (const link of drawer.querySelectorAll('a')) {
+    for (let index = 0; index < 2; index++) {
         await trigger.trigger('click')
+        const link = drawer.querySelectorAll('a')[index]
         const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 })
         link.querySelector('span').dispatchEvent(event)
         expect(event.defaultPrevented).toBe(false)
@@ -106,6 +115,46 @@ test('ordinary native and custom link clicks close without preventing their beha
         expect(drawer.open).toBe(false)
     }
     wrapper.unmount()
+})
+
+test('moves the same navigation items into the drawer and back', async () => {
+    mockDialog()
+    const wrapper = mount(IiNav, {
+        attachTo: document.body,
+        props: { id: 'menu', label: 'Navigation' },
+        slots: { default: '<li><a href="#home">Home</a></li>' }
+    })
+    const link = wrapper.get('a').element
+    await wrapper.get('button').trigger('click')
+    expect(document.querySelector('dialog nav a')).toBe(link)
+    document.querySelector('dialog button').click()
+    await nextTick()
+    expect(wrapper.get('a').element).toBe(link)
+    expect(document.querySelectorAll('a[href="#home"]')).toHaveLength(1)
+    wrapper.unmount()
+})
+
+test('closes an open drawer and focuses inline navigation on transition to desktop', async () => {
+    mockDialog()
+    const media = { addEventListener: vi.fn(), removeEventListener: vi.fn() }
+    window.matchMedia.mockReturnValue(media)
+    const wrapper = mount(IiNav, {
+        attachTo: document.body,
+        props: { id: 'menu', label: 'Navigation' },
+        slots: { default: '<li><a href="#home">Home</a></li>' }
+    })
+    expect(window.matchMedia).toHaveBeenCalledWith('(min-width: 1024px)')
+    const change = media.addEventListener.mock.calls[0][1]
+    await wrapper.get('button').trigger('click')
+    const drawer = document.getElementById('menu')
+    change({ matches: true })
+    await nextTick()
+    await nextTick()
+    expect(drawer.open).toBe(false)
+    expect(wrapper.get('button').attributes('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(wrapper.get('a').element)
+    wrapper.unmount()
+    expect(media.removeEventListener).toHaveBeenCalledWith('change', change)
 })
 
 test('modified clicks and non-link controls leave the drawer open', async () => {
